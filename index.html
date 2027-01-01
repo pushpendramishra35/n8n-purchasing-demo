@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchasing agent in n8n: request to approved order</title>
+<meta name="description" content="A working n8n sample for an electrical contractor: it reads a material request, asks about what is unclear, drafts the order and waits for a person to approve it.">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://pushpendramishra.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</head>
+<body>
+<header class="top">
+  <h1>A crew texts what it needs.<br>A person approves what gets ordered.</h1>
+  <p>This is a purchasing agent for an electrical contractor, built as an n8n workflow. It reads the message, asks about anything unclear, drafts the order and waits. Nothing reaches a vendor until someone in the office says yes.</p>
+</header>
+
+<main>
+  <section class="desk" aria-label="Try it">
+    <form id="form" class="ticket">
+      <label for="text">Material request</label>
+      <textarea id="text" rows="5" maxlength="2000" spellcheck="false"></textarea>
+      <div class="samples" role="group" aria-label="Sample requests"></div>
+      <button class="go" type="submit">Send request</button>
+      <p class="hint">Type your own, or pick one above. <a href="#stock">See what's in the sample catalogue</a>.</p>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+  </section>
+
+  <section class="flow" aria-labelledby="flowh">
+    <h2 id="flowh">The steps your request took</h2>
+    <p id="flowtext">Send a request and the path lights up.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Workflow diagram"><svg id="map" role="img" aria-label="The n8n workflow and the path taken"></svg></div>
+  </section>
+
+  <section class="proof" aria-labelledby="proofh">
+    <h2 id="proofh">The same workflow, run in n8n</h2>
+    <p id="prooftext"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Recorded n8n runs"><table id="runs"></table></div>
+  </section>
+
+  <section class="rules" aria-labelledby="rulesh">
+    <h2 id="rulesh">What it won't do</h2>
+    <ul>
+      <li><b>Guess a product.</b> "12/2" could be MC or NM-B cable, so it asks which one.</li>
+      <li><b>Mix up a size and a quantity.</b> "3/4 EMT, 10 sticks" is ten sticks.</li>
+      <li><b>Draft half an order.</b> While a question is open, there's no draft.</li>
+      <li><b>Send on its own.</b> Approval needs a name, and an unusual quantity needs its own tick.</li>
+      <li><b>Believe a language model blindly.</b> A model can do the reading in n8n, but if its answer has a quantity or job number that isn't in the message, the workflow throws it away and reads by rules.</li>
+    </ul>
+  </section>
+
+  <section class="stock" id="stock" aria-labelledby="stockh">
+    <h2 id="stockh">Sample catalogue</h2>
+    <p>Common electrical stock. Prices, part codes and vendors are made up.</p>
+    <ul id="items"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>A portfolio sample. No order is ever sent and nothing you type leaves this page. In this browser version the request is read by rules, without a language model. Not affiliated with n8n.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
