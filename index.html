@@ -21,7 +21,7 @@
       <textarea id="text" rows="5" maxlength="2000" spellcheck="false"></textarea>
       <div class="samples" role="group" aria-label="Sample requests"></div>
       <button class="go" type="submit">Send request</button>
-      <p class="hint">Type your own, or pick one above. <a href="#stock">See what's in the sample catalogue</a>.</p>
+      <p class="hint">Type your own, or pick one above. Unfinished work is kept in this browser. <a href="#stock">See what's in the sample catalogue</a>.</p>
     </form>
     <div id="result" class="result" aria-live="polite"></div>
   </section>
@@ -30,6 +30,12 @@
     <h2 id="flowh">The steps your request took</h2>
     <p id="flowtext">Send a request and the path lights up.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Workflow diagram"><svg id="map" role="img" aria-label="The n8n workflow and the path taken"></svg></div>
+  </section>
+
+  <section class="log" aria-labelledby="logh">
+    <h2 id="logh" tabindex="-1">History</h2>
+    <p id="logtext"></p>
+    <div id="logbox"></div>
   </section>
 
   <section class="proof" aria-labelledby="proofh">
@@ -57,7 +63,7 @@
 </main>
 
 <footer>
-  <p>A portfolio sample. No order is ever sent and nothing you type leaves this page. In this browser version the request is read by rules, without a language model. Not affiliated with n8n.</p>
+  <p>A portfolio sample. No order is ever sent, and what you type stays in this browser. In this browser version the request is read by rules, without a language model. Not affiliated with n8n.</p>
 </footer>
 <script type="module" src="app.js"></script>
 </body>
